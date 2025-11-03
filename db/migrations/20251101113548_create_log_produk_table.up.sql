@@ -1,0 +1,20 @@
+CREATE TABLE log_produk (
+    id INT NOT NULL AUTO_INCREMENT,
+    id_produk INT NOT NULL,
+    nama_produk VARCHAR(255) NOT NULL,
+    slug VARCHAR(255) NOT NULL,
+    harga_reseller VARCHAR(255) NOT NULL,
+    harga_konsumen VARCHAR(255) NOT NULL,
+    deskripsi TEXT,
+    id_toko INT NOT NULL,
+    id_category INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    FOREIGN KEY (id_produk) REFERENCES produk(id) ON DELETE RESTRICT,
+    FOREIGN KEY (id_toko) REFERENCES toko(id) ON DELETE RESTRICT,
+    FOREIGN KEY (id_category) REFERENCES category(id) ON DELETE RESTRICT,
+    INDEX idx_id_produk (id_produk),
+    INDEX idx_id_toko (id_toko),
+    INDEX idx_id_category (id_category)
+) engine = InnoDB;

@@ -1,0 +1,10 @@
+CREATE TABLE foto_produk (
+    id INT NOT NULL AUTO_INCREMENT,
+    id_produk INT NOT NULL,
+    url VARCHAR(255) NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    FOREIGN KEY (id_produk) REFERENCES produk(id) ON DELETE CASCADE,
+    INDEX idx_id_produk (id_produk)
+) engine = InnoDB;
